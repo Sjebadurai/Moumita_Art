@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BY MOUMITA STUDIO — Where Creativity Meets Art</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cinzel, Montserrat, Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind Brand Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#f8f4ea',
+            'ivory-deep': '#efe8d8',
+            obsidian: '#080808',
+            'obsidian-soft': '#141414',
+            gold: '#d4af69',
+            'gold-light': '#e3c78d',
+            'gold-dark': '#b6914c',
+          },
+          fontFamily: {
+            cinzel: ['"Cinzel"', 'Georgia', 'serif'],
+            montserrat: ['"Montserrat"', 'system-ui', 'sans-serif'],
+            cormorant: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+          },
+          letterSpacing: {
+            editorial: '0.18em',
+            'editorial-wide': '0.26em',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #f8f4ea;
+      color: #080808;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    /* Subtle museum paper grain overlay for editorial richness */
+    .editorial-grain {
+      background-image: radial-gradient(rgba(8, 8, 8, 0.03) 1px, transparent 0);
+      background-size: 28px 28px;
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f8f4ea;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d4af69;
+    }
+  </style>
+</head>
+
+<body class="bg-ivory text-obsidian antialiased selection:bg-gold/30 selection:text-obsidian overflow-x-hidden">
+
+  <!-- ==================== NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-gold/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="flex items-center justify-between h-20">
+        <!-- Left: BM Monogram SVG Logo + Brand Name -->
+        <a href="#home" class="flex items-center gap-3 group shrink-0" aria-label="BY MOUMITA STUDIO Home">
+          <div class="w-11 h-11 rounded-lg bg-obsidian flex items-center justify-center border border-gold/40 shadow-sm group-hover:border-gold transition-colors">
+            <!-- Inline SVG: BM Monogram -->
+            <svg viewBox="0 0 120 120" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Stylized B flowing smoothly into angular M -->
+              <path
+                d="M20 24H47C61 24 68 31 68 41C68 48 63 54 55 56C65 58 71 65 71 75C71 87 62 94 46 94H20V24ZM33 34V52H45C52 52 56 48 56 43C56 37 52 34 45 34H33ZM33 62V84H46C54 84 58 80 58 73C58 66 54 62 46 62H33Z"
+                fill="#d4af69"
+              />
+              <path
+                d="M54 56L76 78L96 36V94H108V22H97L76 64L59 47L54 56Z"
+                fill="#d4af69"
+              />
+              <!-- Thin underline accent -->
+              <line x1="18" y1="104" x2="102" y2="104" stroke="#d4af69" stroke-width="2" />
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-cinzel text-sm sm:text-base font-bold tracking-[0.16em] text-obsidian leading-tight">
+              BY MOUMITA STUDIO
+            </span>
+            <span class="font-cormorant italic text-xs text-obsidian/70 tracking-wide">
+              Where Creativity Meets Art
+            </span>
+          </div>
+        </a>
+
+        <!-- Center: Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-9 font-montserrat font-medium text-xs tracking-editorial text-obsidian/80" aria-label="Main Navigation">
+          <a href="#home" class="hover:text-gold transition-colors py-1">HOME</a>
+          <a href="#about" class="hover:text-gold transition-colors py-1">ABOUT</a>
+          <a href="#services" class="hover:text-gold transition-colors py-1">SERVICES</a>
+          <a href="#portfolio" class="hover:text-gold transition-colors py-1">PORTFOLIO</a>
+          <a href="#contact" class="hover:text-gold transition-colors py-1">CONTACT</a>
+        </nav>
+
+        <!-- Right: Champagne Gold CTA + Mobile Hamburger -->
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            id="nav-lets-talk"
+            class="hidden sm:inline-flex items-center justify-center px-6 py-2.5 bg-gold hover:bg-gold-dark text-obsidian font-montserrat font-medium text-xs tracking-editorial uppercase transition-all duration-300 border border-gold shadow-sm active:scale-95"
+          >
+            LET'S TALK
+          </button>
+
+          <!-- Mobile Hamburger Button -->
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            class="lg:hidden w-11 h-11 flex items-center justify-center border border-obsidian/20 text-obsidian hover:border-gold hover:text-gold transition-colors"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <line x1="3" y1="7" x2="21" y2="7"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="17" x2="21" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div
+      id="mobile-drawer"
+      class="hidden lg:hidden bg-obsidian text-ivory border-t border-gold/30 px-6 py-8 space-y-5"
+    >
+      <nav class="flex flex-col space-y-4 font-montserrat font-medium text-xs tracking-editorial">
+        <a href="#home" class="mobile-nav-link hover:text-gold transition-colors py-1">HOME</a>
+        <a href="#about" class="mobile-nav-link hover:text-gold transition-colors py-1">ABOUT</a>
+        <a href="#services" class="mobile-nav-link hover:text-gold transition-colors py-1">SERVICES</a>
+        <a href="#portfolio" class="mobile-nav-link hover:text-gold transition-colors py-1">PORTFOLIO</a>
+        <a href="#contact" class="mobile-nav-link hover:text-gold transition-colors py-1">CONTACT</a>
+      </nav>
+      <div class="pt-4 border-t border-gold/20">
+        <button
+          type="button"
+          id="mobile-lets-talk"
+          class="w-full py-3 bg-gold text-obsidian font-montserrat font-medium text-xs tracking-editorial uppercase hover:bg-gold-light transition-colors"
+        >
+          LET'S TALK
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== SECTION 1: HERO (#home) ==================== -->
+  <section id="home" class="relative editorial-grain pt-14 pb-20 sm:pt-20 sm:pb-28 lg:py-28 border-b border-gold/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+        <!-- Hero Editorial Copy -->
+        <div class="lg:col-span-7 reveal">
+          <p class="font-cormorant italic text-xl sm:text-2xl text-gold-dark mb-3 tracking-wide">
+            Where Creativity Meets Art.
+          </p>
+          <h1 class="font-cinzel text-4xl sm:text-5xl lg:text-6xl font-semibold text-obsidian tracking-[0.08em] leading-[1.12] mb-5">
+            BY MOUMITA STUDIO
+          </h1>
+          <div class="w-20 h-[1px] bg-gold mb-6"></div>
+          <p class="font-cormorant text-2xl sm:text-[26px] font-medium text-obsidian/90 leading-snug mb-6">
+            Art That Transforms Spaces. Creativity That Inspires.
+          </p>
+
+          <div class="space-y-4 font-montserrat font-light text-sm sm:text-[15px] text-obsidian/80 leading-relaxed max-w-2xl mb-9">
+            <p>
+              Welcome to BY MOUMITA STUDIO, an independent art and creative studio dedicated to creating expressive paintings and distinctive artworks that bring character, emotion and beauty to spaces.
+            </p>
+            <p>
+              From original paintings to customised artwork for hotels, resorts, restaurants and thoughtfully designed interiors, we believe art has the power to transform an environment and create memorable experiences.
+            </p>
+            <p>
+              Alongside our artistic practice, we also explore graphic design and digital creativity.
+            </p>
+          </div>
+
+          <!-- Hero CTA Buttons -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+            <a
+              href="#portfolio"
+              class="inline-flex items-center justify-center px-8 py-3.5 bg-obsidian text-ivory hover:bg-gold hover:text-obsidian font-montserrat font-medium text-xs tracking-editorial uppercase transition-all duration-300 border border-obsidian hover:border-gold"
+            >
+              Explore Our Art
+            </a>
+            <a
+              href="#contact"
+              class="inline-flex items-center justify-center px-8 py-3.5 bg-transparent text-obsidian hover:bg-obsidian hover:text-ivory font-montserrat font-medium text-xs tracking-editorial uppercase transition-all duration-300 border border-gold"
+            >
+              Discuss a Project
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Bespoke Framed Abstract Canvas Art Centerpiece -->
+        <div class="lg:col-span-5 reveal">
+          <div class="relative p-4 sm:p-6 bg-obsidian shadow-2xl border border-gold/50">
+            <!-- Inner Gold Matting -->
+            <div class="p-3 sm:p-4 bg-ivory border border-gold/60">
+              <!-- Bespoke Fine-Art SVG Canvas -->
+              <svg
+                viewBox="0 0 400 480"
+                class="w-full h-auto block"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-label="Framed abstract gold leaf and charcoal canvas artwork"
+              >
+                <defs>
+                  <linearGradient id="canvasBg" x1="0" y1="0" x2="400" y2="480" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#faf7f0" />
+                    <stop offset="100%" stop-color="#ede5d4" />
+                  </linearGradient>
+                  <linearGradient id="goldLeaf" x1="80" y1="60" x2="320" y2="390" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#e5cb94" />
+                    <stop offset="50%" stop-color="#d4af69" />
+                    <stop offset="100%" stop-color="#a8833e" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Warm Cream Canvas -->
+                <rect width="400" height="480" fill="url(#canvasBg)" />
+
+                <!-- Soft Architectural Wash -->
+                <path d="M0 290C95 250 185 330 290 280C345 255 375 230 400 220V480H0V290Z" fill="#e6dcc8" fill-opacity="0.65" />
+
+                <!-- Bold Charcoal Brushstrokes -->
+                <path
+                  d="M65 365C95 260 155 150 245 95C272 78 308 82 325 108C340 132 325 170 295 198C235 255 160 315 110 390"
+                  stroke="#080808"
+                  stroke-width="26"
+                  stroke-linecap="round"
+                  stroke-opacity="0.88"
+                />
+                <path
+                  d="M95 145C145 120 205 135 255 180C295 216 320 278 305 342"
+                  stroke="#1c1c1c"
+                  stroke-width="11"
+                  stroke-linecap="round"
+                  stroke-opacity="0.78"
+                />
+
+                <!-- Champagne Gold Leaf Accents -->
+                <circle cx="242" cy="176" r="58" fill="url(#goldLeaf)" fill-opacity="0.86" />
+                <path
+                  d="M125 270C178 242 248 258 312 222"
+                  stroke="url(#goldLeaf)"
+                  stroke-width="14"
+                  stroke-linecap="round"
+                />
+                <rect x="115" y="198" width="52" height="68" rx="2" fill="url(#goldLeaf)" fill-opacity="0.55" transform="rotate(-14 115 198)" />
+
+                <!-- Delicate Fine-Liner Calligraphic Arcs -->
+                <path d="M55 115C130 95 215 175 345 135" stroke="#080808" stroke-width="1.5" stroke-opacity="0.55" />
+                <path d="M70 398C155 352 245 375 335 322" stroke="#d4af69" stroke-width="2" />
+
+                <!-- Subtle Artist Mark -->
+                <text x="305" y="452" fill="#080808" fill-opacity="0.55" font-family="Cinzel, serif" font-size="11" letter-spacing="3">BM</text>
+              </svg>
+            </div>
+            <!-- Museum Plaque -->
+            <div class="mt-3 flex items-center justify-between text-[10px] font-montserrat tracking-editorial uppercase text-ivory/70">
+              <span>Original Studio Study</span>
+              <span class="text-gold">Gold Leaf &amp; Charcoal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2: ABOUT THE ARTIST (#about) ==================== -->
+  <section id="about" class="py-20 sm:py-28 bg-ivory border-b border-gold/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <!-- Left: Artistic Framed Studio Monogram Plaque -->
+        <div class="lg:col-span-5 reveal">
+          <div class="bg-obsidian text-ivory p-8 sm:p-12 border border-gold/50 relative">
+            <!-- Corner Hairline Accents -->
+            <div class="absolute top-3 left-3 w-6 h-6 border-t border-l border-gold"></div>
+            <div class="absolute bottom-3 right-3 w-6 h-6 border-b border-r border-gold"></div>
+
+            <div class="flex flex-col items-center text-center py-6">
+              <!-- Full BM Monogram SVG Badge -->
+              <svg viewBox="0 0 180 180" class="w-36 h-36 mb-6" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="BY MOUMITA STUDIO Monogram">
+                <rect x="6" y="6" width="168" height="168" rx="20" stroke="#d4af69" stroke-width="1.5" stroke-opacity="0.6" />
+                <path
+                  d="M36 42H68C84 42 93 50 93 62C93 70 87 77 78 79C89 82 96 90 96 101C96 115 86 123 67 123H36V42ZM51 54V74H65C73 74 78 70 78 64C78 57 73 54 65 54H51ZM51 86V111H66C76 111 81 106 81 98C81 90 76 86 66 86H51Z"
+                  fill="#d4af69"
+                />
+                <path
+                  d="M76 79L102 105L126 56V123H140V39H127L102 88L82 68L76 79Z"
+                  fill="#d4af69"
+                />
+                <text x="90" y="146" text-anchor="middle" fill="#f8f4ea" font-family="Cinzel, serif" font-size="10.5" letter-spacing="2.2">BY MOUMITA STUDIO</text>
+                <line x1="28" y1="154" x2="152" y2="154" stroke="#d4af69" stroke-width="1.2" />
+              </svg>
+
+              <p class="font-cormorant italic text-2xl text-gold leading-snug mb-3">
+                “Every space has a story, and art can help tell it.”
+              </p>
+              <div class="w-12 h-[1px] bg-gold/50 my-3"></div>
+              <p class="font-montserrat font-medium text-[11px] tracking-editorial-wide uppercase text-ivory/70">
+                Fine Art · Hospitality · Design
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: About The Artist Copy -->
+        <div class="lg:col-span-7 reveal">
+          <p class="font-montserrat font-medium text-xs tracking-editorial-wide uppercase text-gold-dark mb-3">
+            The Studio &amp; Founder
+          </p>
+          <h2 class="font-cinzel text-3xl sm:text-4xl font-semibold text-obsidian tracking-[0.08em] mb-3">
+            ABOUT THE ARTIST
+          </h2>
+          <p class="font-cormorant italic text-2xl text-obsidian/80 mb-7">
+            A Creative Journey Through Art &amp; Imagination
+          </p>
+
+          <div class="space-y-4 font-montserrat font-light text-sm sm:text-[15px] text-obsidian/80 leading-relaxed">
+            <p>Hello, I'm Moumita, the founder and creative mind behind BY MOUMITA STUDIO.</p>
+            <p>Art has always been a meaningful part of my creative journey. I find inspiration in colours, textures, patterns, emotions and the beauty of everyday surroundings.</p>
+            <p>Through my studio, I aim to create artwork that goes beyond decoration — artwork that adds personality, creates atmosphere and brings spaces to life.</p>
+            <p>My primary focus is painting and creating original and customised artworks for residential, hospitality and commercial environments.</p>
+            <p>I am particularly interested in collaborating with hotels, resorts, restaurants, interior designers and businesses looking to incorporate distinctive artwork into their spaces.</p>
+            <p>Alongside painting, my creative interests also extend to graphic design and digital art, allowing me to explore different forms of visual expression.</p>
+            <p>BY MOUMITA STUDIO is a reflection of my belief that every space has a story, and art can help tell it.</p>
+          </div>
+
+          <!-- Artistic Signature Block -->
+          <div class="mt-8 pt-6 border-t border-gold/40">
+            <p class="font-cormorant italic text-xl text-obsidian/85">With creativity,</p>
+            <p class="font-cormorant italic text-3xl font-semibold text-obsidian mt-1">Moumita</p>
+            <p class="font-montserrat font-medium text-xs tracking-editorial uppercase text-gold-dark mt-1">
+              Founder &amp; Artist
+            </p>
+            <p class="font-cinzel text-xs tracking-editorial text-obsidian/75 mt-0.5">
+              BY MOUMITA STUDIO
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 3: ART FOR SPACES (#services) ==================== -->
+  <section id="services" class="py-20 sm:py-28 bg-ivory-deep/55 border-b border-gold/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <!-- Section Header -->
+      <div class="max-w-3xl mx-auto text-center mb-14 reveal">
+        <p class="font-montserrat font-medium text-xs tracking-editorial-wide uppercase text-gold-dark mb-3">
+          Hospitality &amp; Commercial Collaborations
+        </p>
+        <h2 class="font-cinzel text-3xl sm:text-4xl font-semibold text-obsidian tracking-[0.08em] mb-3">
+          ART FOR SPACES
+        </h2>
+        <p class="font-cormorant italic text-2xl text-obsidian/85 mb-6">
+          Thoughtfully Created Artworks for Inspiring Environments
+        </p>
+        <p class="font-montserrat font-light text-sm sm:text-[15px] text-obsidian/80 leading-relaxed">
+          Art has the ability to change how a space feels, looks and is experienced. At BY MOUMITA STUDIO, we create original and customised paintings for hospitality and commercial environments, helping businesses bring their interiors to life through artistic expression. We welcome collaborations with:
+        </p>
+      </div>
+
+      <!-- 5 Luxury Hospitality & Commercial Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
+        <!-- Card 1 -->
+        <div class="reveal bg-ivory p-8 border border-gold/60 hover:border-obsidian transition-colors duration-300 flex flex-col justify-between">
+          <div>
+            <span class="font-cinzel text-xs tracking-editorial text-gold-dark block mb-3">01</span>
+            <h3 class="font-montserrat font-medium text-sm tracking-editorial uppercase text-obsidian mb-3">
+              HOTELS &amp; LUXURY HOTELS
+            </h3>
+            <p class="font-montserrat font-light text-sm text-obsidian/75 leading-relaxed">
+              Artwork that complements the atmosphere, interiors and identity of hospitality spaces.
+            </p>
+          </div>
+          <div class="w-10 h-[1px] bg-gold mt-6"></div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="reveal bg-ivory p-8 border border-gold/60 hover:border-obsidian transition-colors duration-300 flex flex-col justify-between">
+          <div>
+            <span class="font-cinzel text-xs tracking-editorial text-gold-dark block mb-3">02</span>
+            <h3 class="font-montserrat font-medium text-sm tracking-editorial uppercase text-obsidian mb-3">
+              RESORTS &amp; BOUTIQUE STAYS
+            </h3>
+            <p class="font-montserrat font-light text-sm text-obsidian/75 leading-relaxed">
+              Artistic creations inspired by nature, surroundings and the character of the destination.
+            </p>
+          </div>
+          <div class="w-10 h-[1px] bg-gold mt-6"></div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="reveal bg-ivory p-8 border border-gold/60 hover:border-obsidian transition-colors duration-300 flex flex-col justify-between">
+          <div>
+            <span class="font-cinzel text-xs tracking-editorial text-gold-dark block mb-3">03</span>
+            <h3 class="font-montserrat font-medium text-sm tracking-editorial uppercase text-obsidian mb-3">
+              RESTAURANTS &amp; CAFÉS
+            </h3>
+            <p class="font-montserrat font-light text-sm text-obsidian/75 leading-relaxed">
+              Distinctive artworks that contribute to the ambience and visual identity of dining spaces.
+            </p>
+          </div>
+          <div class="w-10 h-[1px] bg-gold mt-6"></div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="reveal bg-ivory p-8 border border-gold/60 hover:border-obsidian transition-colors duration-300 flex flex-col justify-between lg:col-span-1">
+          <div>
+            <span class="font-cinzel text-xs tracking-editorial text-gold-dark block mb-3">04</span>
+            <h3 class="font-montserrat font-medium text-sm tracking-editorial uppercase text-obsidian mb-3">
+              INTERIOR DESIGNERS &amp; ARCHITECTS
+            </h3>
+            <p class="font-montserrat font-light text-sm text-obsidian/75 leading-relaxed">
+              Creative artwork solutions that complement interior concepts and design visions.
+            </p>
+          </div>
+          <div class="w-10 h-[1px] bg-gold mt-6"></div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="reveal bg-ivory p-8 border border-gold/60 hover:border-obsidian transition-colors duration-300 flex flex-col justify-between md:col-span-2 lg:col-span-2">
+          <div>
+            <span class="font-cinzel text-xs tracking-editorial text-gold-dark block mb-3">05</span>
+            <h3 class="font-montserrat font-medium text-sm tracking-editorial uppercase text-obsidian mb-3">
+              CORPORATE &amp; COMMERCIAL SPACES
+            </h3>
+            <p class="font-montserrat font-light text-sm text-obsidian/75 leading-relaxed max-w-xl">
+              Original paintings that bring character and visual interest to professional environments.
+            </p>
+          </div>
+          <div class="w-10 h-[1px] bg-gold mt-6"></div>
+        </div>
+      </div>
+
+      <!-- Closing Note & CTA -->
+      <div class="max-w-3xl mx-auto text-center reveal">
+        <p class="font-montserrat font-light text-sm sm:text-[15px] text-obsidian/80 leading-relaxed mb-6">
+          Whether it is a statement painting for a lobby, coordinated artwork for guest rooms or distinctive pieces for a restaurant interior, every project begins with understanding the space and its creative vision.
+        </p>
+        <p class="font-cormorant italic text-2xl sm:text-3xl text-obsidian mb-7">
+          Have a space in mind? Let's create something for it.
+        </p>
+        <button
+          type="button"
+          data-preselect-project="Hospitality & Commercial Spaces"
+          class="preselect-enquiry-btn inline-flex items-center justify-center px-9 py-4 bg-gold hover:bg-obsidian text-obsidian hover:text-ivory font-montserrat font-medium text-xs tracking-editorial uppercase transition-all duration-300 border border-gold hover:border-obsidian"
+        >
+          ENQUIRE ABOUT ARTWORK
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4: ORIGINAL PAINTINGS & ARTWORK (#portfolio) ==================== -->
+  <section id="portfolio" class="py-20 sm:py-28 bg-ivory border-b border-gold/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <!-- Header -->
+      <div class="max-w-3xl mx-auto text-center mb-12 reveal">
+        <p class="font-montserrat font-medium text-xs tracking-editorial-wide uppercase text-gold-dark mb-3">
+          Curated Gallery
+        </p>
+        <h2 class="font-cinzel text-3xl sm:text-4xl font-semibold text-obsidian tracking-[0.08em] mb-3">
+          ORIGINAL PAINTINGS &amp; ARTWORK
+        </h2>
+        <p class="font-cormorant italic text-2xl text-obsidian/85 mb-6">
+          Art That Speaks Beyond Words
+        </p>
+        <p class="font-montserrat font-light text-sm sm:text-[15px] text-obsidian/80 leading-relaxed">
+          Discover a collection of original paintings created through experimentation, imagination and artistic expression. Every artwork has its own character, story and visual identity. Our painting practice explores different subjects, colours, textures and artistic styles, bringing together creativity and emotion.
+        </p>
+      </div>
+
+      <!-- Interactive Category Filter Tabs -->
+      <div id="portfolio-filters" class="flex flex-wrap items-center justify-center gap-2.5 mb-12 reveal">
+        <button type="button" data-filter="All" class="filter-tab active px-4 py-2 text-[11px] font-montserrat font-medium tracking-editorial uppercase border border-obsidian bg-obsidian text-ivory transition-colors">
+          All
+        </button>
+        <button type="button" data-filter="Original Canvas Paintings" class="filter-tab px-4 py-2 text-[11px] font-montserrat font-medium tracking-editorial uppercase border border-gold/60 text-obsidian hover:border-obsidian transition-colors">
+          Original Canvas Paintings
+        </button>
+        <button type="button" data-filter="Abstract Art" class="filter-tab px-4 py-2 text-[11px] font-montserrat font-medium tracking-editorial uppercase border border-gold/60 text-obsidian hover:border-obsidian transition-colors">
+          Abstract Art
+        </button>
+        <button type="button" data-filter="Contemporary Artwork" class="filter-tab px-4 py-2 text-[11px] font-montserrat font-medium tracking-editorial uppercase border border-gold/60 text-obsidian hover:border-obsidian transition-colors">
+          Contemporary Artwork
+        </button>
+        <button type="button" data-filter="Nature-Inspired Paintings" class="filter-tab px-4 py-2 text-[11px] font-montserrat font-medium tracking-editorial uppercase border border-gold/60 text-obsidian hover:border-obsidian transition-colors">
+          Nature-Inspired Paintings
+        </button>
+        <button type="button" data-filter="Decorative Artworks" class="filter-tab px-4 py-2 text-[11px] font-montserrat font-medium tracking-editorial uppercase border border-gold/60 text-obsidian hover:border-obsidian transition-colors">
+          Decorative Artworks
+        </button>
+        <button type="button" data-filter="Custom Paintings" class="filter-tab px-4 py-2 text-[11px] font-montserrat font-medium tracking-editorial uppercase border border-gold/60 text-obsidian hover:border-obsidian transition-colors">
+          Custom Paintings
+        </button>
+      </div>
+
+      <!-- Museum-Framed Gallery Grid -->
+      <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-14">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Closing Line & CTA -->
+      <div class="text-center reveal">
+        <p class="font-cormorant italic text-2xl text-obsidian/90 mb-7">
+          Each artwork is an opportunity to bring individuality and artistic expression into a space.
+        </p>
+        <button
+          type="button"
+          id="explore-collection-btn"
+          class="inline-flex items-center justify-center px-9 py-4 bg-obsidian hover:bg-gold text-ivory hover:text-obsidian font-montserrat font-medium text-xs tracking-editorial uppercase transition-all duration-300 border border-obsidian hover:border-gold"
+        >
+          EXPLORE THE ART COLLECTION
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 5: CUSTOM ART COMMISSIONS ==================== -->
+  <section class="py-20 sm:py-28 bg-obsidian text-ivory border-b border-gold/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 reveal">
+          <p class="font-montserrat font-medium text-xs tracking-editorial-wide uppercase text-gold mb-3">
+            Bespoke Creations
+          </p>
+          <h2 class="font-cinzel text-3xl sm:text-4xl font-semibold text-ivory tracking-[0.08em] mb-3">
+            CUSTOM ART COMMISSIONS
+          </h2>
+          <p class="font-cormorant italic text-2xl text-gold-light mb-6">
+            Your Space. Your Vision. Your Artwork.
+          </p>
+          <div class="space-y-4 font-montserrat font-light text-sm sm:text-[15px] text-ivory/80 leading-relaxed mb-8">
+            <p>
+              Looking for artwork that complements a particular interior, concept or atmosphere? BY MOUMITA STUDIO welcomes customised art commissions for hospitality, commercial and residential spaces.
+            </p>
+            <p>
+              We work towards understanding the client's vision, preferred artistic direction, colour palette and spatial requirements to create artwork that feels appropriate to its surroundings.
+            </p>
+          </div>
+          <p class="font-cormorant italic text-2xl text-ivory mb-7">
+            Let's collaborate to create artwork that makes your space memorable.
+          </p>
+          <button
+            type="button"
+            data-preselect-project="Custom Art Commission"
+            class="preselect-enquiry-btn inline-flex items-center justify-center px-9 py-4 bg-gold hover:bg-gold-light text-obsidian font-montserrat font-medium text-xs tracking-editorial uppercase transition-all duration-300"
+          >
+            DISCUSS A CUSTOM PROJECT
+          </button>
+        </div>
+
+        <!-- Right: Client Types Panel -->
+        <div class="lg:col-span-5 reveal">
+          <div class="p-8 sm:p-10 bg-obsidian-soft border border-gold/40">
+            <p class="font-montserrat font-medium text-xs tracking-editorial uppercase text-gold mb-6">
+              Custom artwork enquiries are welcome from:
+            </p>
+            <ul class="space-y-4">
+              <li class="flex items-center gap-3.5 pb-3 border-b border-gold/20 font-montserrat font-light text-sm text-ivory/90">
+                <span class="w-1.5 h-1.5 bg-gold rotate-45 shrink-0"></span>
+                Hotels and resorts
+              </li>
+              <li class="flex items-center gap-3.5 pb-3 border-b border-gold/20 font-montserrat font-light text-sm text-ivory/90">
+                <span class="w-1.5 h-1.5 bg-gold rotate-45 shrink-0"></span>
+                Restaurants and cafés
+              </li>
+              <li class="flex items-center gap-3.5 pb-3 border-b border-gold/20 font-montserrat font-light text-sm text-ivory/90">
+                <span class="w-1.5 h-1.5 bg-gold rotate-45 shrink-0"></span>
+                Interior designers
+              </li>
+              <li class="flex items-center gap-3.5 pb-3 border-b border-gold/20 font-montserrat font-light text-sm text-ivory/90">
+                <span class="w-1.5 h-1.5 bg-gold rotate-45 shrink-0"></span>
+                Architects
+              </li>
+              <li class="flex items-center gap-3.5 pb-3 border-b border-gold/20 font-montserrat font-light text-sm text-ivory/90">
+                <span class="w-1.5 h-1.5 bg-gold rotate-45 shrink-0"></span>
+                Corporate clients
+              </li>
+              <li class="flex items-center gap-3.5 font-montserrat font-light text-sm text-ivory/90">
+                <span class="w-1.5 h-1.5 bg-gold rotate-45 shrink-0"></span>
+                Residential clients
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 6: GRAPHIC DESIGN & DIGITAL ART ==================== -->
+  <section class="py-20 sm:py-28 bg-ivory border-b border-gold/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <!-- Header -->
+      <div class="max-w-3xl mx-auto text-center mb-14 reveal">
+        <p class="font-montserrat font-medium text-xs tracking-editorial-wide uppercase text-gold-dark mb-3">
+          Visual Identity &amp; Digital Expression
+        </p>
+        <h2 class="font-cinzel text-3xl sm:text-4xl font-semibold text-obsidian tracking-[0.08em] mb-3">
+          GRAPHIC DESIGN &amp; DIGITAL ART
+        </h2>
+        <p class="font-cormorant italic text-2xl text-obsidian/85 mb-6">
+          Creativity Beyond the Canvas
+        </p>
+        <p class="font-montserrat font-light text-sm sm:text-[15px] text-obsidian/80 leading-relaxed">
+          Beyond traditional painting, BY MOUMITA STUDIO also explores the world of graphic design and digital creativity. This creative practice brings together visual communication, imagination and digital expression.
+        </p>
+      </div>
+
+      <!-- Two Editorial Columns -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto mb-12">
+        <!-- Graphic Design -->
+        <div class="reveal p-8 sm:p-10 bg-ivory-deep/50 border border-gold/50">
+          <p class="font-cinzel text-xs tracking-editorial text-gold-dark mb-2">DISCIPLINE 01</p>
+          <h3 class="font-cinzel text-xl font-semibold text-obsidian tracking-[0.1em] mb-6 pb-4 border-b border-gold/40">
+            GRAPHIC DESIGN
+          </h3>
+          <ul class="space-y-3.5 font-montserrat font-light text-sm text-obsidian/85">
+            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-gold shrink-0"></span>Logo Design</li>
+            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-gold shrink-0"></span>Brand Identity</li>
+            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-gold shrink-0"></span>Business Cards</li>
+            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-gold shrink-0"></span>Social Media Creatives</li>
+            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-gold shrink-0"></span>Posters and Promotional Designs</li>
+          </ul>
+        </div>
+
+        <!-- Digital Art -->
+        <div class="reveal p-8 sm:p-10 bg-ivory-deep/50 border border-gold/50">
+          <p class="font-cinzel text-xs tracking-editorial text-gold-dark mb-2">DISCIPLINE 02</p>
+          <h3 class="font-cinzel text-xl font-semibold text-obsidian tracking-[0.1em] mb-6 pb-4 border-b border-gold/40">
+            DIGITAL ART
+          </h3>
+          <ul class="space-y-3.5 font-montserrat font-light text-sm text-obsidian/85">
+            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-gold shrink-0"></span>Digital Illustrations</li>
+            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-gold shrink-0"></span>Custom Digital Artwork</li>
+            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-gold shrink-0"></span>Creative Compositions</li>
+            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-gold shrink-0"></span>Personalised Digital Designs</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Closing Line & CTA -->
+      <div class="text-center reveal">
+        <p class="font-cormorant italic text-2xl text-obsidian/90 mb-7 max-w-2xl mx-auto">
+          Whether creating a visual identity or exploring a digital canvas, every project receives a thoughtful and creative approach.
+        </p>
+        <button
+          type="button"
+          id="open-digital-modal-btn"
+          class="inline-flex items-center justify-center px-9 py-4 bg-transparent hover:bg-obsidian text-obsidian hover:text-ivory font-montserrat font-medium text-xs tracking-editorial uppercase transition-all duration-300 border border-obsidian"
+        >
+          EXPLORE GRAPHIC &amp; DIGITAL WORK
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 7: OUR CREATIVE PHILOSOPHY ==================== -->
+  <section class="py-20 sm:py-28 bg-obsidian text-ivory border-b border-gold/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="max-w-3xl mx-auto text-center mb-16 reveal">
+        <p class="font-montserrat font-medium text-xs tracking-editorial-wide uppercase text-gold mb-3">
+          Studio Ethos
+        </p>
+        <h2 class="font-cinzel text-3xl sm:text-4xl font-semibold text-ivory tracking-[0.08em] mb-3">
+          OUR CREATIVE PHILOSOPHY
+        </h2>
+        <p class="font-cormorant italic text-2xl sm:text-3xl text-gold-light mb-6">
+          Art Is More Than Decoration.
+        </p>
+        <p class="font-montserrat font-light text-sm sm:text-[15px] text-ivory/80 leading-relaxed">
+          We believe artwork should create an experience. It should complement its surroundings, express individuality and bring something meaningful to the environment. Our creative philosophy is built around:
+        </p>
+      </div>
+
+      <!-- 5 Pillars Luxury Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+        <div class="reveal p-6 border-t border-gold/60 bg-obsidian-soft/60">
+          <span class="font-cinzel text-2xl text-gold block mb-4">01</span>
+          <h3 class="font-montserrat font-medium text-xs tracking-editorial uppercase text-ivory mb-3">Originality</h3>
+          <p class="font-montserrat font-light text-xs text-ivory/75 leading-relaxed">
+            Creating distinctive artwork with an individual artistic perspective.
+          </p>
+        </div>
+        <div class="reveal p-6 border-t border-gold/60 bg-obsidian-soft/60">
+          <span class="font-cinzel text-2xl text-gold block mb-4">02</span>
+          <h3 class="font-montserrat font-medium text-xs tracking-editorial uppercase text-ivory mb-3">Expression</h3>
+          <p class="font-montserrat font-light text-xs text-ivory/75 leading-relaxed">
+            Using colours, forms and textures to communicate ideas and emotions.
+          </p>
+        </div>
+        <div class="reveal p-6 border-t border-gold/60 bg-obsidian-soft/60">
+          <span class="font-cinzel text-2xl text-gold block mb-4">03</span>
+          <h3 class="font-montserrat font-medium text-xs tracking-editorial uppercase text-ivory mb-3">Attention to Detail</h3>
+          <p class="font-montserrat font-light text-xs text-ivory/75 leading-relaxed">
+            Giving every creation thoughtful consideration.
+          </p>
+        </div>
+        <div class="reveal p-6 border-t border-gold/60 bg-obsidian-soft/60">
+          <span class="font-cinzel text-2xl text-gold block mb-4">04</span>
+          <h3 class="font-montserrat font-medium text-xs tracking-editorial uppercase text-ivory mb-3">Purposeful Creativity</h3>
+          <p class="font-montserrat font-light text-xs text-ivory/75 leading-relaxed">
+            Understanding the space, concept and vision behind every project.
+          </p>
+        </div>
+        <div class="reveal p-6 border-t border-gold/60 bg-obsidian-soft/60">
+          <span class="font-cinzel text-2xl text-gold block mb-4">05</span>
+          <h3 class="font-montserrat font-medium text-xs tracking-editorial uppercase text-ivory mb-3">Artistic Integrity</h3>
+          <p class="font-montserrat font-light text-xs text-ivory/75 leading-relaxed">
+            Creating work that reflects genuine creativity and passion.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 8: CONTACT (#contact) ==================== -->
+  <section id="contact" class="py-20 sm:py-28 bg-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <!-- Left Column: Copy & Studio Contact Card -->
+        <div class="lg:col-span-5 reveal">
+          <p class="font-montserrat font-medium text-xs tracking-editorial-wide uppercase text-gold-dark mb-3">
+            Start a Conversation
+          </p>
+          <h2 class="font-cinzel text-3xl sm:text-4xl font-semibold text-obsidian tracking-[0.08em] leading-tight mb-3">
+            LET'S CREATE SOMETHING MEANINGFUL
+          </h2>
+          <p class="font-cormorant italic text-2xl text-obsidian/85 mb-6">
+            Looking for Artwork for Your Space?
+          </p>
+          <div class="space-y-4 font-montserrat font-light text-sm text-obsidian/80 leading-relaxed mb-8">
+            <p>
+              Whether you are designing a hotel, developing a resort, refreshing a restaurant interior or searching for distinctive artwork for your business, we would love to hear about your project.
+            </p>
+            <p>
+              Share your requirements, inspiration and vision with us. Let's explore how art can transform your space.
+            </p>
+          </div>
+
+          <!-- Studio Contact Card -->
+          <div class="p-7 bg-ivory-deep/70 border border-gold/60 space-y-4">
+            <div class="pb-3 border-b border-gold/30">
+              <p class="font-cinzel text-base font-semibold tracking-[0.12em] text-obsidian">BY MOUMITA STUDIO</p>
+              <p class="font-cormorant italic text-base text-obsidian/75">Where Creativity Meets Art.</p>
+            </div>
+            <div class="space-y-2.5 font-montserrat text-xs sm:text-sm text-obsidian/85">
+              <p><span class="font-medium text-gold-dark uppercase tracking-wider text-[11px] mr-2">Email:</span> [Your Business Email]</p>
+              <p><span class="font-medium text-gold-dark uppercase tracking-wider text-[11px] mr-2">WhatsApp:</span> [Your Business Number]</p>
+              <p><span class="font-medium text-gold-dark uppercase tracking-wider text-[11px] mr-2">Instagram:</span> [Your Instagram Link]</p>
+              <p><span class="font-medium text-gold-dark uppercase tracking-wider text-[11px] mr-2">Location:</span> [Your City, India]</p>
+            </div>
+            <p class="pt-3 border-t border-gold/30 font-cormorant italic text-base text-obsidian/80">
+              For Art Commissions, Hospitality Projects, Collaborations &amp; Business Enquiries.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Project Enquiry Form -->
+        <div class="lg:col-span-7 reveal">
+          <div class="bg-white/75 p-8 sm:p-10 border border-gold/50 shadow-sm">
+            <h3 class="font-cinzel text-xl font-semibold text-obsidian tracking-[0.08em] mb-2">
+              PROJECT ENQUIRY
+            </h3>
+            <p class="font-montserrat font-light text-xs text-obsidian/70 mb-7">
+              Tell us about your space, timeline, or creative vision and Moumita will respond personally.
+            </p>
+
+            <form id="enquiry-form" class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="enquiry-name" class="block font-montserrat font-medium text-[11px] tracking-editorial uppercase text-obsidian/80 mb-2">
+                    Your Name
+                  </label>
+                  <input
+                    id="enquiry-name"
+                    type="text"
+                    required
+                    placeholder="Full Name"
+                    class="w-full px-4 py-3 bg-ivory/70 border border-obsidian/20 focus:border-gold focus:outline-none text-sm font-montserrat text-obsidian transition-colors"
+                  />
+                </div>
+                <div>
+                  <label for="enquiry-email" class="block font-montserrat font-medium text-[11px] tracking-editorial uppercase text-obsidian/80 mb-2">
+                    Email Address
+                  </label>
+                  <input
+                    id="enquiry-email"
+                    type="email"
+                    required
+                    placeholder="you@example.com"
+                    class="w-full px-4 py-3 bg-ivory/70 border border-obsidian/20 focus:border-gold focus:outline-none text-sm font-montserrat text-obsidian transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="enquiry-type" class="block font-montserrat font-medium text-[11px] tracking-editorial uppercase text-obsidian/80 mb-2">
+                  Project Type
+                </label>
+                <select
+                  id="enquiry-type"
+                  class="w-full px-4 py-3 bg-ivory/70 border border-obsidian/20 focus:border-gold focus:outline-none text-sm font-montserrat text-obsidian transition-colors"
+                >
+                  <option value="Original Painting">Original Painting</option>
+                  <option value="Hospitality & Commercial Spaces">Hospitality &amp; Commercial Spaces</option>
+                  <option value="Custom Art Commission">Custom Art Commission</option>
+                  <option value="Graphic Design & Digital Art">Graphic Design &amp; Digital Art</option>
+                  <option value="General Collaboration">General Collaboration</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="enquiry-details" class="block font-montserrat font-medium text-[11px] tracking-editorial uppercase text-obsidian/80 mb-2">
+                  Space / Project Details
+                </label>
+                <textarea
+                  id="enquiry-details"
+                  rows="5"
+                  required
+                  placeholder="Share your space dimensions, colour direction, hospitality concept, or artwork preferences..."
+                  class="w-full px-4 py-3 bg-ivory/70 border border-obsidian/20 focus:border-gold focus:outline-none text-sm font-montserrat text-obsidian transition-colors resize-y"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full sm:w-auto px-10 py-4 bg-gold hover:bg-obsidian text-obsidian hover:text-ivory font-montserrat font-medium text-xs tracking-editorial uppercase transition-all duration-300 border border-gold hover:border-obsidian"
+              >
+                SEND ENQUIRY
+              </button>
+            </form>
+
+            <!-- Inline Confirmation State -->
+            <div id="enquiry-confirmation" class="hidden mt-6 p-6 bg-obsidian text-ivory border border-gold">
+              <p class="font-cormorant italic text-2xl text-gold mb-1">Thank you for reaching out.</p>
+              <p id="enquiry-confirm-text" class="font-montserrat font-light text-xs sm:text-sm text-ivory/85 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 9: FOOTER ==================== -->
+  <footer class="bg-obsidian text-ivory border-t border-gold/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-10 border-b border-gold/20">
+        <!-- Footer BM Rounded-Square Badge -->
+        <a href="#home" class="flex items-center gap-4 group">
+          <div class="w-16 h-16 rounded-xl bg-obsidian border border-gold/60 flex items-center justify-center p-1.5 shadow-md">
+            <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path
+                d="M20 20H47C61 20 68 27 68 37C68 44 63 50 55 52C65 54 71 61 71 71C71 83 62 90 46 90H20V20ZM33 30V48H45C52 48 56 44 56 39C56 33 52 30 45 30H33ZM33 58V80H46C54 80 58 76 58 69C58 62 54 58 46 58H33Z"
+                fill="#d4af69"
+              />
+              <path
+                d="M54 52L76 74L96 32V90H108V18H97L76 60L59 43L54 52Z"
+                fill="#d4af69"
+              />
+              <text x="60" y="106" text-anchor="middle" fill="#f8f4ea" font-family="Cinzel, serif" font-size="7.5" letter-spacing="1.4">BY MOUMITA STUDIO</text>
+              <line x1="14" y1="112" x2="106" y2="112" stroke="#d4af69" stroke-width="1.5" />
+            </svg>
+          </div>
+          <div>
+            <p class="font-cinzel text-base tracking-[0.16em] text-ivory">BY MOUMITA STUDIO</p>
+            <p class="font-cormorant italic text-sm text-gold">Where Creativity Meets Art.</p>
+          </div>
+        </a>
+
+        <!-- Quick Navigation Links -->
+        <nav class="flex flex-wrap items-center justify-center gap-6 font-montserrat font-medium text-[11px] tracking-editorial text-ivory/75">
+          <a href="#home" class="hover:text-gold transition-colors">HOME</a>
+          <a href="#about" class="hover:text-gold transition-colors">ABOUT</a>
+          <a href="#services" class="hover:text-gold transition-colors">SERVICES</a>
+          <a href="#portfolio" class="hover:text-gold transition-colors">PORTFOLIO</a>
+          <a href="#contact" class="hover:text-gold transition-colors">CONTACT</a>
+        </nav>
+      </div>
+
+      <div class="pt-8 text-center">
+        <p class="font-montserrat font-light text-xs text-ivory/60 tracking-wider">
+          &copy; 2026 BY MOUMITA STUDIO. All Rights Reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== ARTWORK LIGHTBOX MODAL ==================== -->
+  <div
+    id="artwork-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/80 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-artwork-title"
+  >
+    <div class="relative w-full max-w-3xl bg-ivory border border-gold/60 shadow-2xl overflow-hidden">
+      <button
+        type="button"
+        id="close-artwork-modal"
+        aria-label="Close artwork preview"
+        class="absolute top-4 right-4 z-10 w-10 h-10 bg-obsidian text-ivory hover:bg-gold hover:text-obsidian flex items-center justify-center transition-colors"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div id="artwork-modal-body" class="grid grid-cols-1 md:grid-cols-2">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== GRAPHIC & DIGITAL WORK MODAL ==================== -->
+  <div
+    id="digital-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/80 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="digital-modal-title"
+  >
+    <div class="relative w-full max-w-2xl bg-ivory border border-gold/60 shadow-2xl p-8 sm:p-10">
+      <button
+        type="button"
+        id="close-digital-modal"
+        aria-label="Close graphic and digital showcase"
+        class="absolute top-4 right-4 w-9 h-9 bg-obsidian text-ivory hover:bg-gold hover:text-obsidian flex items-center justify-center transition-colors"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <p class="font-montserrat font-medium text-[11px] tracking-editorial uppercase text-gold-dark mb-2">
+        Studio Showcase
+      </p>
+      <h3 id="digital-modal-title" class="font-cinzel text-2xl font-semibold text-obsidian tracking-[0.08em] mb-6">
+        GRAPHIC DESIGN &amp; DIGITAL ART
+      </h3>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-7">
+        <div class="p-5 bg-obsidian text-ivory border border-gold/40">
+          <p class="font-cinzel text-xs tracking-editorial text-gold mb-2">BRAND IDENTITY</p>
+          <p class="font-montserrat font-light text-xs text-ivory/80 leading-relaxed">
+            Bespoke monograms, luxury stationery, business cards, and cohesive visual systems crafted for hospitality and creative brands.
+          </p>
+        </div>
+        <div class="p-5 bg-ivory-deep border border-gold/50">
+          <p class="font-cinzel text-xs tracking-editorial text-obsidian mb-2">DIGITAL ILLUSTRATIONS</p>
+          <p class="font-montserrat font-light text-xs text-obsidian/80 leading-relaxed">
+            Expressive custom digital compositions, editorial posters, and personalised artworks designed for print and digital spaces.
+          </p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        id="digital-enquire-btn"
+        class="w-full py-3.5 bg-gold hover:bg-obsidian text-obsidian hover:text-ivory font-montserrat font-medium text-xs tracking-editorial uppercase transition-colors"
+      >
+        DISCUSS A GRAPHIC OR DIGITAL PROJECT
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+  <script>
+    /**
+     * BY MOUMITA STUDIO — Interactive Gallery, Lightbox & Enquiry Logic
+     */
+
+    // 1. Curated Museum-Framed Artworks (6 categories)
+    const ARTWORKS = [
+      {
+        id: 'art-canvas-solstice',
+        title: 'Golden Solstice',
+        category: 'Original Canvas Paintings',
+        dimensions: '36 × 48 in',
+        medium: 'Acrylic & 24k Gold Leaf on Stretched Linen',
+        description: 'Warm layered ivory washes anchored by dramatic charcoal gestures and hand-applied champagne gold leaf, created as a statement piece for luxury lobbies.',
+        svg: `
+          <svg viewBox="0 0 320 380" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="380" fill="#f7f2e7"/>
+            <circle cx="190" cy="140" r="68" fill="#d4af69" fill-opacity="0.82"/>
+            <path d="M55 290C110 215 160 155 255 110" stroke="#080808" stroke-width="20" stroke-linecap="round"/>
+            <path d="M85 320C145 270 210 265 270 225" stroke="#d4af69" stroke-width="8" stroke-linecap="round"/>
+            <path d="M60 120C125 140 185 205 240 295" stroke="#080808" stroke-width="2" stroke-opacity="0.5"/>
+          </svg>`
+      },
+      {
+        id: 'art-abstract-echoes',
+        title: 'Echoes in Obsidian',
+        category: 'Abstract Art',
+        dimensions: '30 × 40 in',
+        medium: 'Mixed Media & Textured Plaster on Canvas',
+        description: 'An atmospheric dialogue between deep obsidian ink and luminous metallic gold, bringing quiet depth and movement to modern interiors.',
+        svg: `
+          <svg viewBox="0 0 320 380" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="380" fill="#121212"/>
+            <path d="M0 245C80 190 170 275 320 190V380H0V245Z" fill="#1e1c19"/>
+            <circle cx="130" cy="155" r="54" stroke="#d4af69" stroke-width="3"/>
+            <path d="M65 265C130 220 185 115 265 95" stroke="#f8f4ea" stroke-width="14" stroke-linecap="round" stroke-opacity="0.9"/>
+            <path d="M90 295C165 250 220 235 280 185" stroke="#d4af69" stroke-width="5" stroke-linecap="round"/>
+          </svg>`
+      },
+      {
+        id: 'art-contemporary-arch',
+        title: 'Stillness & Form No. IV',
+        category: 'Contemporary Artwork',
+        dimensions: '24 × 36 in',
+        medium: 'Oil & Raw Pigment on Archival Canvas',
+        description: 'Minimalist architectural curves balanced by raw linen tones and warm champagne accents—crafted for refined hospitality suites.',
+        svg: `
+          <svg viewBox="0 0 320 380" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="380" fill="#f3ecde"/>
+            <path d="M80 320V165C80 115 115 80 160 80C205 80 240 115 240 165V320H80Z" fill="#080808"/>
+            <path d="M125 320V210C125 180 148 158 178 158C208 158 232 180 232 210V320H125Z" fill="#d4af69"/>
+            <line x1="50" y1="320" x2="270" y2="320" stroke="#080808" stroke-width="2"/>
+          </svg>`
+      },
+      {
+        id: 'art-nature-botanical',
+        title: 'Whispering Palms at Dusk',
+        category: 'Nature-Inspired Paintings',
+        dimensions: '32 × 42 in',
+        medium: 'Acrylic & Gold Ink on Cotton Canvas',
+        description: 'Inspired by coastal resorts and serene botanical silhouettes, blending organic ink strokes with sun-drenched gold highlights.',
+        svg: `
+          <svg viewBox="0 0 320 380" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="380" fill="#f8f4ea"/>
+            <circle cx="215" cy="110" r="46" fill="#e5cb94" fill-opacity="0.7"/>
+            <path d="M115 335C120 240 145 165 195 95" stroke="#080808" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="115" cy="220" rx="34" ry="12" transform="rotate(-32 115 220)" fill="#080808" fill-opacity="0.85"/>
+            <ellipse cx="182" cy="205" rx="36" ry="12" transform="rotate(24 182 205)" fill="#d4af69"/>
+            <ellipse cx="145" cy="155" rx="30" ry="11" transform="rotate(-38 145 155)" fill="#080808" fill-opacity="0.75"/>
+            <ellipse cx="195" cy="150" rx="28" ry="10" transform="rotate(20 195 150)" fill="#d4af69" fill-opacity="0.85"/>
+          </svg>`
+      },
+      {
+        id: 'art-decorative-gilded',
+        title: 'Gilded Horizon Diptych Study',
+        category: 'Decorative Artworks',
+        dimensions: '28 × 36 in',
+        medium: 'Metallic Leaf & Textured Gesso on Panel',
+        description: 'Rich tactile horizons designed to elevate dining rooms, boutique cafés, and intimate lounges with soft candlelight reflections.',
+        svg: `
+          <svg viewBox="0 0 320 380" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="380" fill="#efe8d8"/>
+            <rect x="30" y="155" width="260" height="58" fill="#d4af69" fill-opacity="0.85"/>
+            <rect x="30" y="213" width="260" height="120" fill="#080808"/>
+            <line x1="30" y1="155" x2="290" y2="155" stroke="#080808" stroke-width="2"/>
+            <line x1="60" y1="184" x2="260" y2="184" stroke="#f8f4ea" stroke-width="1.5" stroke-opacity="0.7"/>
+          </svg>`
+      },
+      {
+        id: 'art-custom-bespoke',
+        title: 'Atrium Reverie (Bespoke Commission)',
+        category: 'Custom Paintings',
+        dimensions: 'Custom Scale Available',
+        medium: 'Tailored Mixed Media to Spatial Palette',
+        description: 'A bespoke commission study demonstrating how colour palette, scale, and texture are harmonised with architectural interiors.',
+        svg: `
+          <svg viewBox="0 0 320 380" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="380" fill="#080808"/>
+            <rect x="42" y="42" width="236" height="296" stroke="#d4af69" stroke-width="1.5" stroke-opacity="0.7"/>
+            <path d="M75 285C115 190 190 140 245 95" stroke="#d4af69" stroke-width="18" stroke-linecap="round"/>
+            <circle cx="135" cy="145" r="34" fill="#f8f4ea" fill-opacity="0.9"/>
+            <path d="M85 245C145 255 200 220 245 245" stroke="#f8f4ea" stroke-width="3" stroke-opacity="0.6"/>
+          </svg>`
+      }
+    ];
+
+    // 2. DOM References
+    const galleryGrid = document.getElementById('gallery-grid');
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const exploreCollectionBtn = document.getElementById('explore-collection-btn');
+
+    // Modals
+    const artworkModal = document.getElementById('artwork-modal');
+    const artworkModalBody = document.getElementById('artwork-modal-body');
+    const closeArtworkModalBtn = document.getElementById('close-artwork-modal');
+
+    const digitalModal = document.getElementById('digital-modal');
+    const openDigitalModalBtn = document.getElementById('open-digital-modal-btn');
+    const closeDigitalModalBtn = document.getElementById('close-digital-modal');
+    const digitalEnquireBtn = document.getElementById('digital-enquire-btn');
+
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    // Contact & Enquiry
+    const navLetsTalk = document.getElementById('nav-lets-talk');
+    const mobileLetsTalk = document.getElementById('mobile-lets-talk');
+    const preselectBtns = document.querySelectorAll('.preselect-enquiry-btn');
+    const enquiryForm = document.getElementById('enquiry-form');
+    const enquiryName = document.getElementById('enquiry-name');
+    const enquiryEmail = document.getElementById('enquiry-email');
+    const enquiryType = document.getElementById('enquiry-type');
+    const enquiryDetails = document.getElementById('enquiry-details');
+    const enquiryConfirmation = document.getElementById('enquiry-confirmation');
+    const enquiryConfirmText = document.getElementById('enquiry-confirm-text');
+
+    // 3. Render Gallery
+    function renderGallery(activeFilter = 'All') {
+      const items =
+        activeFilter === 'All'
+          ? ARTWORKS
+          : ARTWORKS.filter((art) => art.category === activeFilter);
+
+      galleryGrid.innerHTML = items
+        .map(
+          (art) => `
+          <article
+            data-art-id="${art.id}"
+            class="artwork-card group cursor-pointer bg-white/80 border border-gold/40 hover:border-obsidian transition-all duration-300 flex flex-col"
+          >
+            <!-- Museum Frame -->
+            <div class="p-4 bg-obsidian">
+              <div class="p-2.5 bg-ivory border border-gold/50 overflow-hidden aspect-[4/5]">
+                <div class="w-full h-full group-hover:scale-105 transition-transform duration-700">
+                  ${art.svg}
+                </div>
+              </div>
+            </div>
+            <!-- Artwork Info -->
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <p class="font-montserrat font-medium text-[10px] tracking-editorial uppercase text-gold-dark mb-1.5">
+                  ${art.category}
+                </p>
+                <h3 class="font-cinzel text-lg font-semibold text-obsidian tracking-wide mb-1">
+                  ${art.title}
+                </h3>
+                <p class="font-montserrat font-light text-xs text-obsidian/70">
+                  ${art.dimensions} · ${art.medium}
+                </p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-gold/25 flex items-center justify-between text-[11px] font-montserrat font-medium tracking-editorial uppercase text-obsidian group-hover:text-gold-dark transition-colors">
+                <span>View Artwork</span>
+                <span>→</span>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    // 4. Filter Tabs Logic
+    function setFilter(category) {
+      filterTabs.forEach((tab) => {
+        const isActive = tab.dataset.filter === category;
+        if (isActive) {
+          tab.classList.add('bg-obsidian', 'text-ivory', 'border-obsidian');
+          tab.classList.remove('text-obsidian', 'border-gold/60');
+        } else {
+          tab.classList.remove('bg-obsidian', 'text-ivory', 'border-obsidian');
+          tab.classList.add('text-obsidian', 'border-gold/60');
+        }
+      });
+      renderGallery(category);
+    }
+
+    filterTabs.forEach((tab) => {
+      tab.addEventListener('click', () => setFilter(tab.dataset.filter));
+    });
+
+    exploreCollectionBtn.addEventListener('click', () => {
+      setFilter('All');
+      document.getElementById('portfolio-filters').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    // 5. Artwork Lightbox Modal
+    function openArtworkModal(artId) {
+      const art = ARTWORKS.find((a) => a.id === artId);
+      if (!art) return;
+
+      artworkModalBody.innerHTML = `
+        <div class="p-6 bg-obsidian flex items-center justify-center">
+          <div class="p-3 bg-ivory border border-gold/60 w-full max-w-[260px]">
+            ${art.svg}
+          </div>
+        </div>
+        <div class="p-8 flex flex-col justify-between">
+          <div>
+            <p class="font-montserrat font-medium text-[10px] tracking-editorial uppercase text-gold-dark mb-2">
+              ${art.category}
+            </p>
+            <h3 id="modal-artwork-title" class="font-cinzel text-2xl font-semibold text-obsidian tracking-wide mb-2">
+              ${art.title}
+            </h3>
+            <p class="font-montserrat font-medium text-xs text-obsidian/70 mb-4">
+              ${art.dimensions} · ${art.medium}
+            </p>
+            <div class="w-12 h-[1px] bg-gold mb-4"></div>
+            <p class="font-montserrat font-light text-sm text-obsidian/80 leading-relaxed">
+              ${art.description}
+            </p>
+          </div>
+          <div class="mt-8">
+            <button
+              type="button"
+              id="enquire-piece-btn"
+              class="w-full py-3.5 bg-gold hover:bg-obsidian text-obsidian hover:text-ivory font-montserrat font-medium text-xs tracking-editorial uppercase transition-colors"
+            >
+              Enquire About This Piece
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('enquire-piece-btn').addEventListener('click', () => {
+        closeArtworkModal();
+        scrollToContactAndPreselect('Original Painting', `I am interested in "${art.title}" (${art.category}, ${art.dimensions}). `);
+      });
+
+      artworkModal.classList.remove('hidden');
+      artworkModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeArtworkModal() {
+      artworkModal.classList.add('hidden');
+      artworkModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    galleryGrid.addEventListener('click', (e) => {
+      const card = e.target.closest('.artwork-card');
+      if (card) openArtworkModal(card.dataset.artId);
+    });
+
+    closeArtworkModalBtn.addEventListener('click', closeArtworkModal);
+    artworkModal.addEventListener('click', (e) => {
+      if (e.target === artworkModal) closeArtworkModal();
+    });
+
+    // 6. Graphic & Digital Modal
+    function openDigitalModal() {
+      digitalModal.classList.remove('hidden');
+      digitalModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDigitalModal() {
+      digitalModal.classList.add('hidden');
+      digitalModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    openDigitalModalBtn.addEventListener('click', openDigitalModal);
+    closeDigitalModalBtn.addEventListener('click', closeDigitalModal);
+    digitalModal.addEventListener('click', (e) => {
+      if (e.target === digitalModal) closeDigitalModal();
+    });
+    digitalEnquireBtn.addEventListener('click', () => {
+      closeDigitalModal();
+      scrollToContactAndPreselect('Graphic Design & Digital Art');
+    });
+
+    // 7. Smooth Scroll to Contact + Pre-Focus / Pre-Select
+    function scrollToContactAndPreselect(projectTypeValue = null, prefillNote = '') {
+      if (projectTypeValue) {
+        enquiryType.value = projectTypeValue;
+      }
+      if (prefillNote) {
+        enquiryDetails.value = prefillNote;
+      }
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => {
+        enquiryName.focus({ preventScroll: true });
+      }, 650);
+    }
+
+    navLetsTalk.addEventListener('click', () => scrollToContactAndPreselect());
+    mobileLetsTalk.addEventListener('click', () => {
+      mobileDrawer.classList.add('hidden');
+      scrollToContactAndPreselect();
+    });
+
+    preselectBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        scrollToContactAndPreselect(btn.dataset.preselectProject);
+      });
+    });
+
+    // 8. Mobile Hamburger Drawer
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileDrawer.classList.toggle('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    mobileNavLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // 9. Enquiry Form Submission (Inline Confirmation)
+    enquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = enquiryName.value.trim();
+      const type = enquiryType.value;
+      if (!name) return;
+
+      enquiryConfirmText.textContent = `Dear ${name}, your enquiry regarding "${type}" has been received by BY MOUMITA STUDIO. We look forward to discussing your space and creative vision shortly.`;
+      enquiryConfirmation.classList.remove('hidden');
+      enquiryForm.reset();
+    });
+
+    // 10. Escape Key Closes Modals
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeArtworkModal();
+        closeDigitalModal();
+      }
+    });
+
+    // 11. Subtle Scroll Reveal Observer
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    // Initial Gallery Render
+    renderGallery('All');
+  </script>
+</body>
+</html>
